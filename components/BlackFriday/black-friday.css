@@ -1,0 +1,93 @@
+/* Black Friday landing page — scoped helpers (all prefixed bf-) */
+
+@keyframes bf-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes bf-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bf-shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+.bf-marquee {
+  width: max-content;
+  animation: bf-marquee 40s linear infinite;
+}
+.bf-marquee-slow {
+  animation: bf-marquee 60s linear infinite;
+}
+.bf-spin {
+  animation: bf-spin 18s linear infinite;
+}
+.bf-shine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: bf-shine 3.2s ease-in-out infinite;
+}
+
+.bf-outline {
+  font-family: var(--font-sans);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 241, 232, 0.07);
+}
+
+.bf-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.bf-grain {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.bf-tag {
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Gold foil text */
+.bf-gold-text {
+  background: linear-gradient(180deg, #f8dfa4 0%, #d4a24c 45%, #a8742a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cursor-following spotlight on cards (needs --mx / --my set on mousemove) */
+.bf-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 162, 76, 0.14), transparent 45%);
+}
+.bf-spot:hover::after {
+  opacity: 1;
+}
+
+/* Glossy shelf reflection under book covers */
+.bf-reflect {
+  -webkit-box-reflect: below 4px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.14));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-marquee,
+  .bf-marquee-slow,
+  .bf-spin,
+  .bf-shine {
+    animation: none;
+  }
+}
