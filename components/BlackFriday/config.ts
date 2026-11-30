@@ -7,7 +7,7 @@ export const BF = {
   endsAt: "2026-12-04T23:59:59-05:00",
   /** Spots shown in the scarcity bar. */
   spotsTotal: 50,
-  spotsClaimed: 37,
+  spotsClaimed: 30,
   phoneDisplay: "+1 (945) 337-8235",
   phoneHref: "tel:+19453378235",
   /** Tag sent to the CRM with every lead from this page. */
