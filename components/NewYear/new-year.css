@@ -1,0 +1,158 @@
+/* "New Year, New Chapter" landing page — scoped helpers (all prefixed ny-) */
+
+@keyframes ny-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes ny-shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes ny-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes ny-shimmer {
+  to { background-position: 200% 0; }
+}
+@keyframes ny-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes ny-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ny-marquee {
+  width: max-content;
+  animation: ny-marquee 40s linear infinite;
+}
+.ny-marquee-slow {
+  animation: ny-marquee 60s linear infinite;
+}
+.ny-shine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: ny-shine 3.4s ease-in-out infinite;
+}
+.ny-twinkle {
+  animation: ny-twinkle 3s ease-in-out infinite;
+}
+.ny-float {
+  animation: ny-float 5s ease-in-out infinite;
+}
+.ny-spin-slow {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: ny-spin 60s linear infinite;
+}
+
+/* Display face for the year, numerals and small caps */
+.ny-display {
+  font-family: var(--font-display), var(--font-serif), Georgia, serif;
+}
+
+/* Gold foil text */
+.ny-gold-text {
+  background: linear-gradient(180deg, #fbeec4 0%, #e9c979 45%, #a9822e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold foil progress bar with a moving sheen */
+.ny-foil {
+  background-image: linear-gradient(90deg, #a9822e 0%, #e9c979 25%, #fff3cf 50%, #e9c979 75%, #a9822e 100%);
+  background-size: 200% 100%;
+  animation: ny-shimmer 2.6s linear infinite;
+}
+
+.ny-grain {
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Faint four-point sparks for section backgrounds */
+.ny-sparks {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M30 20 32 28 40 30 32 32 30 40 28 32 20 30 28 28Z'/%3E%3Cpath d='M104 92 105 97 110 98 105 99 104 104 103 99 98 98 103 97Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: 0.03;
+}
+
+/* Cursor-following spotlight on cards (needs --mx / --my set on mousemove) */
+.ny-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 201, 121, 0.16), transparent 45%);
+}
+.ny-spot:hover::after {
+  opacity: 1;
+}
+
+/* Glossy shelf reflection under book covers */
+.ny-reflect {
+  -webkit-box-reflect: below 4px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.14));
+}
+
+/* Ticket: round notches where the stub tears off */
+.ny-ticket {
+  --notch: 11px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--notch) at var(--tear) 0, transparent 98%, black 100%),
+    radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 98%, black 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle var(--notch) at var(--tear) 0, transparent 98%, black 100%),
+    radial-gradient(circle var(--notch) at var(--tear) 100%, transparent 98%, black 100%);
+  mask-composite: intersect;
+}
+
+/* Resolution card: handwriting-style inputs on ruled lines */
+.ny-ink {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(26, 31, 54, 0.35);
+  border-radius: 0;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+.ny-ink::placeholder {
+  color: rgba(26, 31, 54, 0.38);
+}
+.ny-ink:focus {
+  border-bottom-color: #b3141b;
+}
+.ny-ink:focus-visible {
+  box-shadow: 0 2px 0 0 #b3141b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-marquee,
+  .ny-marquee-slow,
+  .ny-shine,
+  .ny-twinkle,
+  .ny-float,
+  .ny-spin-slow,
+  .ny-foil {
+    animation: none;
+  }
+}
+
+/* Claim popup: fit-to-screen steps. The popup adds ny-t1…ny-t4 only when its content
+   would otherwise need to scroll, dropping optional extras first. */
+.ny-t1 .ny-fit-msg { display: none; }
+.ny-t2 .ny-fit-timer { display: none; }
+.ny-t3 .ny-fit-note,
+.ny-t3 .ny-fit-eyebrow { display: none; }
+.ny-t4 .ny-fit-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
