@@ -7,10 +7,10 @@ export const NY = {
   year: 2027,
   /** Headline discount (percent). */
   discount: 50,
-  /** When the offer ends (ISO, with timezone): end of January 15, 2027, US Eastern. The countdown stops at 00:00:00 here. */
-  endsAt: "2027-01-15T23:59:59-05:00",
+  /** When the offer ends (ISO, with timezone): end of January 10, 2027, US Eastern. The countdown stops at 00:00:00 here. */
+  endsAt: "2027-01-10T23:59:59-05:00",
   /** Human-readable end date used in copy. */
-  endsLabel: "January 15",
+  endsLabel: "January 10",
   /** Spots shown in the scarcity bar. */
   spotsTotal: 50,
   spotsClaimed: 19,
